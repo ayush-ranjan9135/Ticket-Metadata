@@ -53,6 +53,44 @@ Repair shops, IT desks, and customer support teams often struggle with fragmente
 
 ### System Architecture
 ElectroFix is architected for speed and seamless state synchronization:
+
+```mermaid
+graph TD
+    %% Define Styles
+    classDef default fill:#0a0a0a,stroke:#222,stroke-width:1px,color:#EDEDED
+    classDef core fill:#111,stroke:#333,stroke-width:1px,color:#EDEDED
+    classDef state fill:#222,stroke:#444,stroke-width:2px,color:#22C55E
+    
+    Client([💻 Client / Web Browser]) --> Router[Next.js App Router]
+    
+    subPages[Page Modules]
+    Router --> Dashboard[📊 Dashboard]
+    Router --> Chat[💬 Live Chat]
+    Router --> Tickets[🎫 Tickets/Repairs]
+    Router --> Profile[⚙️ Settings]
+    
+    Dashboard & Chat & Tickets & Profile --> GlobalState
+    
+    subgraph GlobalState[Zustand Store]
+      Auth[Auth Session]
+      Status[User Status: Online/DND]
+      Messages[Chat Message History]
+    end
+    
+    subgraph Presentation[UI & Styling Layer]
+      Tailwind[Tailwind CSS Variables]
+      Motion[Framer Motion Animations]
+      Lucide[Lucide React Icons]
+    end
+    
+    Dashboard & Chat & Tickets & Profile -.-> Presentation
+    
+    class Client,Router core;
+    class Dashboard,Chat,Tickets,Profile default;
+    class GlobalState,Auth,Status,Messages state;
+    class Presentation,Tailwind,Motion,Lucide default;
+```
+
 - **Presentation Layer**: Built with **Next.js App Router** for robust client-side routing.
 - **State Management**: **Zustand** acts as the central nervous system, managing the global state of the chat, currently selected customer, authentication status, and active user presence without heavy boilerplate.
 - **Styling**: Engineered with **Tailwind CSS**, utilizing CSS variables for a strict, globally enforced monochrome design system.
