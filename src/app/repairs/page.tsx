@@ -6,6 +6,9 @@ import { motion } from "framer-motion";
 import { Search, Filter, Plus, Clock, CheckCircle2, AlertCircle, Wrench } from "lucide-react";
 import { cn } from "@/utils/cn";
 import Image from "next/image";
+import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
+import { Badge } from "@/components/ui/Badge";
 
 const tickets = [
   { id: "T-1045", customer: "Alex Johnson", device: "MacBook Pro 14\"", issue: "Screen flickering randomly", status: "In Progress", priority: "High", assigned: "Sarah C." },
@@ -25,12 +28,12 @@ const itemVariants = {
   visible: { opacity: 1, x: 0 }
 };
 
-const getStatusColor = (status: string) => {
+const getStatusVariant = (status: string): "default" | "warning" | "success" | "error" => {
   switch (status) {
-    case "In Progress": return "text-white border-white/20";
-    case "Pending Parts": return "text-warning border-warning/30";
-    case "Resolved": return "text-success border-success/30";
-    default: return "text-text-secondary border-border";
+    case "In Progress": return "default";
+    case "Pending Parts": return "warning";
+    case "Resolved": return "success";
+    default: return "default";
   }
 };
 
@@ -59,21 +62,21 @@ export default function RepairsPage() {
                 <p className="text-sm text-text-secondary mt-1">Track and manage all repair tickets in the shop.</p>
               </div>
               <div className="flex items-center gap-3">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary" />
-                  <input
+                <div className="relative w-64">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary z-10" />
+                  <Input
                     type="text"
                     placeholder="Search tickets..."
-                    className="w-64 bg-black/50 border border-border rounded-lg py-2 pl-10 pr-4 text-[13px] text-white placeholder-text-secondary focus:outline-none focus:border-white/30 transition-all"
+                    className="pl-10"
                   />
                 </div>
-                <button aria-label="Filter Tickets" className="p-2 border border-border bg-[#111] text-text-secondary rounded-lg hover:text-white hover:bg-[#222] transition-colors">
+                <Button variant="secondary" aria-label="Filter Tickets" className="px-3">
                   <Filter className="w-4 h-4" />
-                </button>
-                <button aria-label="New Ticket" className="flex items-center gap-2 bg-white text-black text-[13px] font-medium px-4 py-2 rounded-lg hover:bg-white/90 transition-colors">
-                  <Plus className="w-4 h-4" />
+                </Button>
+                <Button aria-label="New Ticket">
+                  <Plus className="w-4 h-4 mr-2" />
                   New Ticket
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -117,13 +120,10 @@ export default function RepairsPage() {
                     </div>
                     
                     <div className="col-span-2 w-full flex items-center">
-                      <span className={cn(
-                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium border",
-                        getStatusColor(ticket.status)
-                      )}>
+                      <Badge variant={getStatusVariant(ticket.status)}>
                         {getStatusIcon(ticket.status)}
                         {ticket.status}
-                      </span>
+                      </Badge>
                     </div>
                     
                     <div className="col-span-2 w-full flex items-center justify-end gap-3">

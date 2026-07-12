@@ -3,10 +3,11 @@
 import { useChatStore } from "@/store/chatStore";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Cpu, ArrowRight, Loader2, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
+import { Cpu, ArrowRight, CheckCircle2, ShieldCheck, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 import { trackAction } from "@/utils/telemetry";
-import { cn } from "@/utils/cn";
+import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -130,16 +131,13 @@ export default function LoginPage() {
               <div className="space-y-2">
                 <label className="text-xs font-bold text-text-secondary uppercase tracking-wider ml-1">Email address</label>
                 <div className="relative">
-                  <input 
+                  <Input 
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="sarah@electrofix.com"
-                    className={cn(
-                      "w-full bg-black/50 border rounded-xl px-4 py-3.5 text-white placeholder-text-secondary/40 focus:outline-none focus:ring-2 transition-all text-sm shadow-inner",
-                      hasSubmitted && !email ? "border-error focus:ring-error/20 focus:border-error/30" : "border-white/10 focus:ring-white/20 focus:border-white/30"
-                    )}
+                    error={hasSubmitted && !email}
                   />
                 </div>
               </div>
@@ -149,34 +147,25 @@ export default function LoginPage() {
                   <a href="#" className="text-xs font-medium text-white/50 hover:text-white transition-colors">Forgot password?</a>
                 </div>
                 <div className="relative">
-                  <input 
+                  <Input 
                     type="password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className={cn(
-                      "w-full bg-black/50 border rounded-xl px-4 py-3.5 text-white placeholder-text-secondary/40 focus:outline-none focus:ring-2 transition-all text-sm shadow-inner",
-                      hasSubmitted && !password ? "border-error focus:ring-error/20 focus:border-error/30" : "border-white/10 focus:ring-white/20 focus:border-white/30"
-                    )}
+                    error={hasSubmitted && !password}
                   />
                 </div>
               </div>
 
-              <button 
+              <Button 
                 type="submit"
-                disabled={isLoading}
-                className="w-full mt-8 bg-white text-black font-semibold py-3.5 rounded-xl flex items-center justify-center gap-2 hover:bg-white/90 active:scale-[0.98] transition-all disabled:opacity-70 disabled:cursor-not-allowed text-sm shadow-[0_0_30px_rgba(255,255,255,0.15)] group"
+                isLoading={isLoading}
+                className="w-full mt-8 shadow-[0_0_30px_rgba(255,255,255,0.15)] group"
               >
-                {isLoading ? (
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                ) : (
-                  <>
-                    Sign In to Dashboard
-                    <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                  </>
-                )}
-              </button>
+                Sign In to Dashboard
+                <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+              </Button>
             </form>
           </div>
         </motion.div>

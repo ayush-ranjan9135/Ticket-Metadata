@@ -56,39 +56,15 @@ ElectroFix is architected for speed and seamless state synchronization:
 
 ```mermaid
 graph TD
-    %% Define Styles
-    classDef default fill:#0a0a0a,stroke:#222,stroke-width:1px,color:#EDEDED
-    classDef core fill:#111,stroke:#333,stroke-width:1px,color:#EDEDED
-    classDef state fill:#222,stroke:#444,stroke-width:2px,color:#22C55E
+    User([👤 User]) --> App[Next.js App Router]
     
-    Client([💻 Client / Web Browser]) --> Router[Next.js App Router]
+    App --> Pages[Dashboard & Chat & Tickets]
+    Pages <--> Store[(Zustand State Store)]
     
-    subPages[Page Modules]
-    Router --> Dashboard[📊 Dashboard]
-    Router --> Chat[💬 Live Chat]
-    Router --> Tickets[🎫 Tickets/Repairs]
-    Router --> Profile[⚙️ Settings]
-    
-    Dashboard & Chat & Tickets & Profile --> GlobalState
-    
-    subgraph GlobalState[Zustand Store]
-      Auth[Auth Session]
-      Status[User Status: Online/DND]
-      Messages[Chat Message History]
-    end
-    
-    subgraph Presentation[UI & Styling Layer]
-      Tailwind[Tailwind CSS Variables]
-      Motion[Framer Motion Animations]
-      Lucide[Lucide React Icons]
-    end
-    
-    Dashboard & Chat & Tickets & Profile -.-> Presentation
-    
-    class Client,Router core;
-    class Dashboard,Chat,Tickets,Profile default;
-    class GlobalState,Auth,Status,Messages state;
-    class Presentation,Tailwind,Motion,Lucide default;
+    style User fill:#111,stroke:#333,color:#fff
+    style App fill:#111,stroke:#333,color:#fff
+    style Pages fill:#222,stroke:#444,color:#fff
+    style Store fill:#222,stroke:#444,color:#22C55E
 ```
 
 - **Presentation Layer**: Built with **Next.js App Router** for robust client-side routing.

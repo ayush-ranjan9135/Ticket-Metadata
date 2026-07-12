@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import { MessageSquare, Wrench, Clock, Star, ArrowUpRight, ArrowDownRight } from "lucide-react";
 import Image from "next/image";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import { Card } from "@/components/ui/Card";
+import { Button } from "@/components/ui/Button";
 
 const data = [
   { name: "Mon", chats: 45, repairs: 24 },
@@ -69,29 +71,32 @@ export default function DashboardPage() {
             {/* KPIs */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {kpis.map((kpi) => (
-                <motion.div key={kpi.title} variants={itemVariants} className="bg-card border border-border p-5 rounded-xl transition-colors hover:border-[#333]">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="p-2 rounded-lg bg-[#111] border border-border">
-                      <kpi.icon className="w-4 h-4 text-white" />
+                <motion.div key={kpi.title} variants={itemVariants}>
+                  <Card className="p-5 h-full transition-colors hover:border-[#333]">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="p-2 rounded-lg bg-[#111] border border-border">
+                        <kpi.icon className="w-4 h-4 text-white" />
+                      </div>
+                      <div className={`flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md border ${kpi.trend === 'up' ? 'text-success border-success/20 bg-success/10' : 'text-error border-error/20 bg-error/10'}`}>
+                        {kpi.trend === 'up' ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
+                        {kpi.change}
+                      </div>
                     </div>
-                    <div className={`flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-md border ${kpi.trend === 'up' ? 'text-success border-success/20 bg-success/10' : 'text-error border-error/20 bg-error/10'}`}>
-                      {kpi.trend === 'up' ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
-                      {kpi.change}
+                    <div>
+                      <h3 className="text-2xl font-bold text-white tracking-tight">{kpi.value}</h3>
+                      <p className="text-[13px] text-text-secondary mt-0.5 font-medium">{kpi.title}</p>
                     </div>
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-white tracking-tight">{kpi.value}</h3>
-                    <p className="text-[13px] text-text-secondary mt-0.5 font-medium">{kpi.title}</p>
-                  </div>
+                  </Card>
                 </motion.div>
               ))}
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {/* Main Chart */}
-              <motion.div variants={itemVariants} className="bg-card border border-border p-6 rounded-xl lg:col-span-2 flex flex-col min-h-[400px]">
-                <h3 className="text-[15px] font-semibold text-white mb-6">Volume & Activity</h3>
-                <div className="flex-1 w-full relative">
+              <motion.div variants={itemVariants} className="lg:col-span-2 flex flex-col h-full">
+                <Card className="p-6 flex-1 flex flex-col min-h-[400px]">
+                  <h3 className="text-[15px] font-semibold text-white mb-6">Volume & Activity</h3>
+                <div className="flex-1 w-full relative min-h-0">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                       <defs>
@@ -116,10 +121,12 @@ export default function DashboardPage() {
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
-              </motion.div>
+              </Card>
+            </motion.div>
 
-              {/* Recent Activity */}
-              <motion.div variants={itemVariants} className="bg-card border border-border p-6 rounded-xl flex flex-col">
+            {/* Recent Activity */}
+            <motion.div variants={itemVariants} className="flex flex-col h-full">
+              <Card className="p-6 flex-1 flex flex-col">
                 <h3 className="text-[15px] font-semibold text-white mb-6">Recent Activity</h3>
                 <div className="flex-1 space-y-2">
                   {recentActivity.length > 0 ? (
@@ -147,10 +154,11 @@ export default function DashboardPage() {
                     <div className="text-sm text-text-secondary text-center py-4">No data found</div>
                   )}
                 </div>
-                <button className="w-full py-2.5 mt-4 text-[13px] font-medium text-white bg-[#111] border border-border rounded-lg hover:bg-[#222] transition-colors">
+                <Button variant="secondary" className="w-full mt-4">
                   View All Activity
-                </button>
-              </motion.div>
+                </Button>
+              </Card>
+            </motion.div>
             </div>
           </motion.div>
         </main>
