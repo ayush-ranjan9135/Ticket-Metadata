@@ -4,6 +4,7 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { motion } from "framer-motion";
 import { User, Shield, Bell, HardDrive, Save, Loader2 } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/utils/cn";
 
@@ -81,9 +82,11 @@ export default function SettingsPage() {
 
                     <div className="flex items-center gap-6">
                       <div className="w-20 h-20 rounded-full bg-[#111] border border-border shrink-0 flex items-center justify-center overflow-hidden">
-                        <img
+                        <Image
                           src={`https://i.pravatar.cc/150?u=Sarah`}
                           alt="Profile"
+                          width={80}
+                          height={80}
                           className="w-full h-full object-cover grayscale"
                         />
                       </div>

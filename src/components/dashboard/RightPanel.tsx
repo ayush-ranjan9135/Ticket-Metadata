@@ -3,7 +3,7 @@
 import { useChatStore } from "@/store/chatStore";
 import { motion } from "framer-motion";
 import { Clock, Shield, CreditCard, Laptop, AlertCircle, FileText, ChevronRight } from "lucide-react";
-import { cn } from "@/utils/cn";
+import Image from "next/image";
 
 export function RightPanel() {
   const { currentCustomer } = useChatStore();
@@ -21,9 +21,11 @@ export function RightPanel() {
         <h3 className="text-xs font-bold text-text-secondary uppercase tracking-wider mb-4">Customer Info</h3>
         <div className="flex items-center gap-3 mb-4">
           <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-secondary to-primary p-[2px]">
-            <img
+            <Image
               src={`https://i.pravatar.cc/150?u=${currentCustomer.name}`}
               alt={currentCustomer.name}
+              width={48}
+              height={48}
               className="w-full h-full rounded-full bg-card"
             />
           </div>
@@ -92,7 +94,7 @@ export function RightPanel() {
           {[
             { id: 'T-1029', desc: 'Battery Replacement', status: 'Completed', date: 'Oct 12' },
             { id: 'T-0842', desc: 'Screen Repair (iPhone)', status: 'Completed', date: 'Jul 04' },
-          ].map((item, i) => (
+          ].map((item) => (
             <div key={item.id} className="flex items-center justify-between p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer group">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">

@@ -1,13 +1,14 @@
 "use client";
 
 import { useChatStore } from "@/store/chatStore";
-import { Search, Bell, Wifi, WifiOff, ChevronDown, CheckCircle2, Clock, MinusCircle } from "lucide-react";
+import { Search, Bell, Wifi, ChevronDown, Clock, MinusCircle } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 
 export function Header() {
-  const { isConnected, isReconnecting, userStatus, setUserStatus, logout } = useChatStore();
+  const { userStatus, setUserStatus, logout } = useChatStore();
   const [time, setTime] = useState("");
   const router = useRouter();
 
@@ -82,6 +83,7 @@ export function Header() {
 
         <div className="relative">
           <button 
+            aria-label="Notifications"
             className="relative p-2 rounded-full hover:bg-white/5 transition-colors"
             onClick={() => {
               setIsNotificationsOpen(!isNotificationsOpen);
@@ -137,9 +139,11 @@ export function Header() {
             }}
           >
             <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-secondary p-[2px]">
-              <img
+              <Image
                 src="https://i.pravatar.cc/150?u=Staff"
                 alt="Profile"
+                width={36}
+                height={36}
                 className="w-full h-full rounded-full bg-card object-cover"
               />
             </div>

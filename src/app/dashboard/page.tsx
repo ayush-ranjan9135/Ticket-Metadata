@@ -4,6 +4,7 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { motion } from "framer-motion";
 import { MessageSquare, Wrench, Clock, Star, ArrowUpRight, ArrowDownRight } from "lucide-react";
+import Image from "next/image";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 const data = [
@@ -40,7 +41,7 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
+  visible: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } }
 };
 
 export default function DashboardPage() {
@@ -61,7 +62,7 @@ export default function DashboardPage() {
             <div className="flex items-center justify-between mb-8">
               <div>
                 <h1 className="text-2xl font-bold text-white tracking-tight">Overview</h1>
-                <p className="text-sm text-text-secondary mt-1">Here's what's happening at the repair shop today.</p>
+                <p className="text-sm text-text-secondary mt-1">Here&apos;s what&apos;s happening at the repair shop today.</p>
               </div>
             </div>
 
@@ -121,24 +122,30 @@ export default function DashboardPage() {
               <motion.div variants={itemVariants} className="bg-card border border-border p-6 rounded-xl flex flex-col">
                 <h3 className="text-[15px] font-semibold text-white mb-6">Recent Activity</h3>
                 <div className="flex-1 space-y-2">
-                  {recentActivity.map((activity) => (
-                    <div key={activity.id} className="group flex items-start gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
-                      <div className="w-8 h-8 rounded-full bg-[#111] border border-border shrink-0 flex items-center justify-center relative overflow-hidden">
-                        <img 
-                          src={`https://i.pravatar.cc/150?u=${activity.customer}`} 
-                          alt="Avatar" 
-                          className="w-full h-full object-cover opacity-80 grayscale group-hover:grayscale-0 transition-all"
-                        />
+                  {recentActivity.length > 0 ? (
+                    recentActivity.map((activity) => (
+                      <div key={activity.id} className="group flex items-start gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors cursor-pointer">
+                        <div className="w-8 h-8 rounded-full bg-[#111] border border-border shrink-0 flex items-center justify-center relative overflow-hidden">
+                          <Image 
+                            src={`https://i.pravatar.cc/150?u=${activity.customer}`} 
+                            alt="Avatar" 
+                            width={32}
+                            height={32}
+                            className="w-full h-full object-cover opacity-80 grayscale group-hover:grayscale-0 transition-all"
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-[13px] font-medium text-white truncate">{activity.action}</p>
+                          <p className="text-[11px] text-text-secondary truncate">{activity.customer} • {activity.device}</p>
+                        </div>
+                        <span className="text-[10px] text-text-secondary whitespace-nowrap pt-1">
+                          {activity.time}
+                        </span>
                       </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-[13px] font-medium text-white truncate">{activity.action}</p>
-                        <p className="text-[11px] text-text-secondary truncate">{activity.customer} • {activity.device}</p>
-                      </div>
-                      <span className="text-[10px] text-text-secondary whitespace-nowrap pt-1">
-                        {activity.time}
-                      </span>
-                    </div>
-                  ))}
+                    ))
+                  ) : (
+                    <div className="text-sm text-text-secondary text-center py-4">No data found</div>
+                  )}
                 </div>
                 <button className="w-full py-2.5 mt-4 text-[13px] font-medium text-white bg-[#111] border border-border rounded-lg hover:bg-[#222] transition-colors">
                   View All Activity

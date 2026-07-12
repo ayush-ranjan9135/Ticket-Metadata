@@ -3,6 +3,7 @@ import { MessageBubble } from "./MessageBubble";
 import { MessageInput } from "./MessageInput";
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 export function ChatArea() {
   const { messages, isTyping, currentCustomer } = useChatStore();
@@ -33,9 +34,11 @@ export function ChatArea() {
         <div className="flex items-center gap-4">
           <div className="relative">
             <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-secondary to-primary p-[2px]">
-              <img
+              <Image
                 src={`https://i.pravatar.cc/150?u=${currentCustomer.name}`}
                 alt={currentCustomer.name}
+                width={40}
+                height={40}
                 className="w-full h-full rounded-full bg-card"
               />
             </div>

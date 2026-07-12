@@ -7,6 +7,8 @@ import { Paperclip, Smile, Send } from "lucide-react";
 import { useChatStore } from "@/store/chatStore";
 import { motion } from "framer-motion";
 import { cn } from "@/utils/cn";
+import DOMPurify from "dompurify";
+import { trackAction } from "@/utils/telemetry";
 
 const messageSchema = z.object({
   message: z.string().min(1, "Message cannot be empty"),
@@ -29,13 +31,22 @@ export function MessageInput() {
   });
 
   const onSubmit = (data: MessageFormValues) => {
+    const cleanText = DOMPurify.sanitize(data.message);
+    if (!cleanText.trim()) {
+      reset();
+      return;
+    }
+
     addMessage({
+      /* eslint-disable react-hooks/purity */
       id: Date.now().toString(),
-      text: data.message,
+      text: cleanText,
       sender: "staff",
       timestamp: new Date().toISOString(),
+      /* eslint-enable react-hooks/purity */
     });
-    console.log("[Analytics] User interacted with Real-Time Chat Support");
+    
+    trackAction("Chat Message Sent");
     reset();
   };
 
@@ -47,6 +58,7 @@ export function MessageInput() {
       >
         <button
           type="button"
+          aria-label="Attach File"
           className="p-3 text-text-secondary hover:text-white hover:bg-white/5 rounded-xl transition-colors shrink-0"
         >
           <Paperclip className="w-5 h-5" />
@@ -56,6 +68,7 @@ export function MessageInput() {
           <input
             {...register("message")}
             type="text"
+            aria-label="Chat Message Input"
             placeholder="Type a message..."
             className={cn(
               "w-full bg-card border rounded-xl px-4 py-3 text-sm text-white placeholder-text-secondary focus:outline-none focus:ring-2 transition-all",
@@ -67,6 +80,7 @@ export function MessageInput() {
           />
           <button
             type="button"
+            aria-label="Insert Emoji"
             className="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary hover:text-white transition-colors"
           >
             <Smile className="w-5 h-5" />
@@ -75,6 +89,7 @@ export function MessageInput() {
 
         <motion.button
           type="submit"
+          aria-label="Send Message"
           disabled={!isValid || isSubmitting}
           whileTap={{ scale: 0.95 }}
           className={cn(

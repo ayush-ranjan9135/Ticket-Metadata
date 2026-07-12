@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { motion } from "framer-motion";
 import { Search, MoreVertical, Shield, Star, MonitorSmartphone } from "lucide-react";
 import { cn } from "@/utils/cn";
+import Image from "next/image";
 
 const customers = [
   { id: "C-1029", name: "Alex Johnson", email: "alex.j@example.com", status: "VIP", joined: "Jan 2024", devices: 3, spent: "$1,240" },
@@ -75,58 +76,68 @@ export default function CustomersPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/5">
-                    {customers.map((customer) => (
-                      <motion.tr 
-                        key={customer.id} 
-                        variants={itemVariants}
-                        className="hover:bg-white/5 transition-colors group cursor-pointer border-b border-border/50 last:border-0"
-                      >
-                        <td className="px-6 py-3">
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-[#111] border border-border shrink-0 overflow-hidden">
-                              <img
-                                src={`https://i.pravatar.cc/150?u=${customer.name}`}
-                                alt={customer.name}
-                                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all"
-                              />
+                    {customers.length > 0 ? (
+                      customers.map((customer) => (
+                        <motion.tr 
+                          key={customer.id} 
+                          variants={itemVariants}
+                          className="hover:bg-white/5 transition-colors group cursor-pointer border-b border-border/50 last:border-0"
+                        >
+                          <td className="px-6 py-3">
+                            <div className="flex items-center gap-3">
+                              <div className="w-8 h-8 rounded-full bg-[#111] border border-border shrink-0 overflow-hidden">
+                                <Image
+                                  src={`https://i.pravatar.cc/150?u=${customer.name}`}
+                                  alt={customer.name}
+                                  width={32}
+                                  height={32}
+                                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all"
+                                />
+                              </div>
+                              <div>
+                                <div className="font-medium text-white">{customer.name}</div>
+                                <div className="text-[11px] text-text-secondary">{customer.email}</div>
+                              </div>
                             </div>
-                            <div>
-                              <div className="font-medium text-white">{customer.name}</div>
-                              <div className="text-[11px] text-text-secondary">{customer.email}</div>
+                          </td>
+                          <td className="px-6 py-3">
+                            <span className={cn(
+                              "inline-flex items-center gap-1.5 px-2 py-0.5 rounded border text-[11px] font-medium",
+                              customer.status === "VIP" && "border-warning/30 text-warning",
+                              customer.status === "Regular" && "border-border text-text-secondary",
+                              customer.status === "New" && "border-white/20 text-white"
+                            )}>
+                              {customer.status === "VIP" && <Star className="w-3 h-3" />}
+                              {customer.status === "Regular" && <Shield className="w-3 h-3" />}
+                              {customer.status}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4 text-text-secondary">
+                            {customer.joined}
+                          </td>
+                          <td className="px-6 py-4 text-center">
+                            <div className="flex items-center justify-center gap-1.5 text-white">
+                              <MonitorSmartphone className="w-4 h-4 text-text-secondary" />
+                              <span className="font-medium">{customer.devices}</span>
                             </div>
-                          </div>
+                          </td>
+                          <td className="px-6 py-4 text-right font-medium text-white">
+                            {customer.spent}
+                          </td>
+                          <td className="px-6 py-4 text-right">
+                            <button className="p-2 text-text-secondary hover:text-white transition-colors rounded-lg hover:bg-white/10 opacity-0 group-hover:opacity-100" aria-label="Customer Actions">
+                              <MoreVertical className="w-4 h-4" />
+                            </button>
+                          </td>
+                        </motion.tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan={6} className="px-6 py-8 text-center text-sm text-text-secondary">
+                          No data found
                         </td>
-                        <td className="px-6 py-3">
-                          <span className={cn(
-                            "inline-flex items-center gap-1.5 px-2 py-0.5 rounded border text-[11px] font-medium",
-                            customer.status === "VIP" && "border-warning/30 text-warning",
-                            customer.status === "Regular" && "border-border text-text-secondary",
-                            customer.status === "New" && "border-white/20 text-white"
-                          )}>
-                            {customer.status === "VIP" && <Star className="w-3 h-3" />}
-                            {customer.status === "Regular" && <Shield className="w-3 h-3" />}
-                            {customer.status}
-                          </span>
-                        </td>
-                        <td className="px-6 py-4 text-text-secondary">
-                          {customer.joined}
-                        </td>
-                        <td className="px-6 py-4 text-center">
-                          <div className="flex items-center justify-center gap-1.5 text-white">
-                            <MonitorSmartphone className="w-4 h-4 text-text-secondary" />
-                            <span className="font-medium">{customer.devices}</span>
-                          </div>
-                        </td>
-                        <td className="px-6 py-4 text-right font-medium text-white">
-                          {customer.spent}
-                        </td>
-                        <td className="px-6 py-4 text-right">
-                          <button className="p-2 text-text-secondary hover:text-white transition-colors rounded-lg hover:bg-white/10 opacity-0 group-hover:opacity-100">
-                            <MoreVertical className="w-4 h-4" />
-                          </button>
-                        </td>
-                      </motion.tr>
-                    ))}
+                      </tr>
+                    )}
                   </tbody>
                 </table>
               </div>

@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { motion } from "framer-motion";
 import { Search, Filter, Plus, Clock, CheckCircle2, AlertCircle, Wrench } from "lucide-react";
 import { cn } from "@/utils/cn";
+import Image from "next/image";
 
 const tickets = [
   { id: "T-1045", customer: "Alex Johnson", device: "MacBook Pro 14\"", issue: "Screen flickering randomly", status: "In Progress", priority: "High", assigned: "Sarah C." },
@@ -66,10 +67,10 @@ export default function RepairsPage() {
                     className="w-64 bg-black/50 border border-border rounded-lg py-2 pl-10 pr-4 text-[13px] text-white placeholder-text-secondary focus:outline-none focus:border-white/30 transition-all"
                   />
                 </div>
-                <button className="p-2 border border-border bg-[#111] text-text-secondary rounded-lg hover:text-white hover:bg-[#222] transition-colors">
+                <button aria-label="Filter Tickets" className="p-2 border border-border bg-[#111] text-text-secondary rounded-lg hover:text-white hover:bg-[#222] transition-colors">
                   <Filter className="w-4 h-4" />
                 </button>
-                <button className="flex items-center gap-2 bg-white text-black text-[13px] font-medium px-4 py-2 rounded-lg hover:bg-white/90 transition-colors">
+                <button aria-label="New Ticket" className="flex items-center gap-2 bg-white text-black text-[13px] font-medium px-4 py-2 rounded-lg hover:bg-white/90 transition-colors">
                   <Plus className="w-4 h-4" />
                   New Ticket
                 </button>
@@ -91,51 +92,57 @@ export default function RepairsPage() {
                 <div className="col-span-2 text-right">Assigned To</div>
               </div>
 
-              {tickets.map((ticket) => (
-                <motion.div 
-                  key={ticket.id} 
-                  variants={itemVariants}
-                  className={cn(
-                    "group bg-[#111] border border-border p-4 flex flex-col sm:grid sm:grid-cols-12 gap-4 items-center cursor-pointer hover:border-[#333] transition-all rounded-xl relative overflow-hidden",
-                    ticket.priority === 'High' && "border-l-2 border-l-error"
-                  )}
-                >
+              {tickets.length > 0 ? (
+                tickets.map((ticket) => (
+                  <motion.div 
+                    key={ticket.id} 
+                    variants={itemVariants}
+                    className={cn(
+                      "group bg-[#111] border border-border p-4 flex flex-col sm:grid sm:grid-cols-12 gap-4 items-center cursor-pointer hover:border-[#333] transition-all rounded-xl relative overflow-hidden",
+                      ticket.priority === 'High' && "border-l-2 border-l-error"
+                    )}
+                  >
 
-                  <div className="col-span-2 w-full flex items-center font-mono text-sm font-semibold text-white pl-2">
-                    {ticket.id}
-                  </div>
-                  
-                  <div className="col-span-3 w-full">
-                    <div className="font-medium text-white">{ticket.customer}</div>
-                    <div className="text-xs text-text-secondary mt-0.5">{ticket.device}</div>
-                  </div>
-                  
-                  <div className="col-span-3 w-full">
-                    <p className="text-sm text-text-secondary truncate pr-4">{ticket.issue}</p>
-                  </div>
-                  
-                  <div className="col-span-2 w-full flex items-center">
-                    <span className={cn(
-                      "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium border",
-                      getStatusColor(ticket.status)
-                    )}>
-                      {getStatusIcon(ticket.status)}
-                      {ticket.status}
-                    </span>
-                  </div>
-                  
-                  <div className="col-span-2 w-full flex items-center justify-end gap-3">
-                    <span className="text-[13px] font-medium text-white">{ticket.assigned}</span>
-                    <div className="w-7 h-7 rounded-full bg-[#222] border border-border shrink-0 overflow-hidden">
-                      <img
-                        src={`https://i.pravatar.cc/150?u=${ticket.assigned}`}
-                        alt={ticket.assigned}
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all"
-                      />
+                    <div className="col-span-2 w-full flex items-center font-mono text-sm font-semibold text-white pl-2">
+                      {ticket.id}
                     </div>
-                  </div>
-                </motion.div>
-              ))}
+                    
+                    <div className="col-span-3 w-full">
+                      <div className="font-medium text-white">{ticket.customer}</div>
+                      <div className="text-xs text-text-secondary mt-0.5">{ticket.device}</div>
+                    </div>
+                    
+                    <div className="col-span-3 w-full">
+                      <p className="text-sm text-text-secondary truncate pr-4">{ticket.issue}</p>
+                    </div>
+                    
+                    <div className="col-span-2 w-full flex items-center">
+                      <span className={cn(
+                        "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium border",
+                        getStatusColor(ticket.status)
+                      )}>
+                        {getStatusIcon(ticket.status)}
+                        {ticket.status}
+                      </span>
+                    </div>
+                    
+                    <div className="col-span-2 w-full flex items-center justify-end gap-3">
+                      <span className="text-[13px] font-medium text-white">{ticket.assigned}</span>
+                      <div className="w-7 h-7 rounded-full bg-[#222] border border-border shrink-0 overflow-hidden">
+                        <Image
+                          src={`https://i.pravatar.cc/150?u=${ticket.assigned}`}
+                          alt={ticket.assigned}
+                          width={28}
+                          height={28}
+                          className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all"
+                        />
+                      </div>
+                    </div>
+                  </motion.div>
+                ))
+              ) : (
+                <div className="text-center py-12 text-sm text-text-secondary">No tickets found</div>
+              )}
             </motion.div>
           </div>
         </main>
