@@ -18,7 +18,7 @@ import { usePathname } from "next/navigation";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
-  { icon: MessageSquare, label: "Live Chat", href: "/" },
+  { icon: MessageSquare, label: "Live Chat", href: "/chat" },
   { icon: Users, label: "Customers", href: "/customers" },
   { icon: Wrench, label: "Repairs", href: "/repairs" },
   { icon: Bell, label: "Notifications", href: "/notifications" },
